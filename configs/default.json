@@ -1,0 +1,44 @@
+{
+  "project_name": "evi-harness",
+  "data_root": "./data/browsecomp_plus",
+  "decrypted_dataset": "./data/browsecomp_plus/data/browsecomp_plus_decrypted.jsonl",
+  "passage_bm25_index": "./data/browsecomp_plus/indexes/index.bm25.passage",
+  "doc_bm25_index": "./data/browsecomp_plus/indexes/bm25",
+  "dense_index_dir": "./data/browsecomp_plus/downloads/indexes/qwen3-embedding-0.6b",
+  "qrel_evidence": "./data/browsecomp_plus/topics-qrels/qrel_evidence.txt",
+  "qrel_gold": "./data/browsecomp_plus/topics-qrels/qrel_gold.txt",
+  "cache_db_path": "./artifacts/cache/tool_cache.sqlite",
+  "splits_dir": "./configs/splits",
+  "runs_dir": "./artifacts/runs",
+  "random_seed": 20260715,
+  "budget_tiers": {
+    "fast": {
+      "max_turns": 3,
+      "retrieve_k": 30,
+      "context_k": 5,
+      "s1_stop_threshold": 0.78,
+      "s1_continue_threshold": 0.35,
+      "require_all_subgoals_covered": false
+    },
+    "balanced": {
+      "max_turns": 6,
+      "retrieve_k": 50,
+      "context_k": 8,
+      "s1_stop_threshold": 0.85,
+      "s1_continue_threshold": 0.35,
+      "require_all_subgoals_covered": true
+    },
+    "deep": {
+      "max_turns": 10,
+      "retrieve_k": 80,
+      "context_k": 12,
+      "s1_stop_threshold": 0.92,
+      "s1_continue_threshold": 0.4,
+      "require_all_subgoals_covered": true
+    }
+  },
+  "budget_guard": {
+    "allow_paid_remote_api": false,
+    "max_usd_per_run": 0.0
+  }
+}
