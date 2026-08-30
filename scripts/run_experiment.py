@@ -110,7 +110,7 @@ def main() -> None:
     parser.add_argument("--split", default="smoke10", choices=["smoke10", "dev100", "eval200"])
     parser.add_argument("--tier", default="balanced", choices=["fast", "balanced", "deep"])
     parser.add_argument("--backend", default="mock", choices=["mock", "deepseek"])
-    parser.add_argument("--model", default="deepseek-chat")
+    parser.add_argument("--model", default="deepseek-v4-flash")
     parser.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybrid_rrf"])
     parser.add_argument(
         "--reranker",

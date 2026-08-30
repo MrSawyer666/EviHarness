@@ -80,7 +80,7 @@ def _reconstruct_trace(row: Dict[str, Any]) -> RunTrace:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Judge one or more run directories and build comparison table.")
     parser.add_argument("--run-ids", nargs="+", required=True)
-    parser.add_argument("--model", default="deepseek-chat")
+    parser.add_argument("--model", default="deepseek-v4-flash")
     parser.add_argument("--allow-paid-api", action="store_true")
     parser.add_argument("--max-usd", type=float, default=0.50)
     parser.add_argument("--workers", type=int, default=4)

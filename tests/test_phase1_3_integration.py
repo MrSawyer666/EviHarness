@@ -79,7 +79,7 @@ def test_parse_agent_json_handles_fenced_and_raw() -> None:
 def test_openai_compatible_client_blocks_without_opt_in_and_replays_cache(tmp_path: Path) -> None:
     with ToolCache(tmp_path / "llm.sqlite") as cache:
         client = OpenAICompatibleLLMClient(
-            model="deepseek-chat",
+            model="deepseek-v4-flash",
             api_key="dummy",
             guard=BudgetGuardConfig(allow_paid_remote_api=False, max_usd_per_run=0.0),
             cache=cache,
@@ -89,7 +89,7 @@ def test_openai_compatible_client_blocks_without_opt_in_and_replays_cache(tmp_pa
 
         # Pre-populate cache -> replay succeeds with zero cost even when remote is blocked!
         payload = {
-            "model": "deepseek-chat",
+            "model": "deepseek-v4-flash",
             "base_url": "https://api.deepseek.com",
             "messages": [{"role": "user", "content": "cached"}],
             "temperature": 0.0,
@@ -97,7 +97,7 @@ def test_openai_compatible_client_blocks_without_opt_in_and_replays_cache(tmp_pa
             "json_mode": False,
             "return_yes_no_prob": False,
         }
-        cache.set("llm_chat", payload, {"content": "from-cache", "prompt_tokens": 5, "completion_tokens": 2, "model": "deepseek-chat"})
+        cache.set("llm_chat", payload, {"content": "from-cache", "prompt_tokens": 5, "completion_tokens": 2, "model": "deepseek-v4-flash"})
         resp = client.chat([{"role": "user", "content": "cached"}])
         assert resp.cache_hit is True
         assert resp.content == "from-cache"

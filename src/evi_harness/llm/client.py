@@ -21,7 +21,10 @@ class BudgetGuardExceededError(RuntimeError):
 # Approximate official pricing in USD per 1M tokens (conservative upper estimates for guard safety).
 # DeepSeek official API pricing is typically even cheaper on cache hits.
 DEFAULT_MODEL_PRICING_USD_PER_1M: Dict[str, Tuple[float, float]] = {
-    "deepseek-chat": (0.28, 0.42),       # (input $/1M, output $/1M)
+    "deepseek-v4-flash": (0.30, 1.20),   # (input $/1M, output $/1M) peak uncached upper bound
+    "deepseek-flash": (0.30, 1.20),      # V4.1-Flash canonical alias
+    "deepseek-v4-pro": (1.32, 3.96),
+    "deepseek-chat": (0.28, 0.42),       # legacy compatibility alias
     "deepseek-reasoner": (0.55, 2.19),
     "gpt-4o-mini": (0.15, 0.60),
     "qwen-plus": (0.40, 1.20),
@@ -157,7 +160,7 @@ class OpenAICompatibleLLMClient(BaseLLMClient):
     def __init__(
         self,
         *,
-        model: str = "deepseek-chat",
+        model: str = "deepseek-v4-flash",
         base_url: str = "https://api.deepseek.com",
         api_key: Optional[str] = None,
         api_key_env: str = "DEEPSEEK_API_KEY",

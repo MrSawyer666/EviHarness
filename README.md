@@ -10,7 +10,7 @@
 
 ## Overview
 
-Under a fixed backbone LLM (`DeepSeek-V3`), multi-hop search agents suffer from two coupled bottlenecks verified empirically on the offline `BrowseComp-Plus` benchmark (100,195 local web documents; frozen non-overlapping splits `dev100` and blind `eval200`):
+Under a fixed backbone LLM (`DeepSeek-V4-Flash` API), multi-hop search agents suffer from two coupled bottlenecks verified empirically on the offline `BrowseComp-Plus` benchmark (100,195 local web documents; frozen non-overlapping splits `dev100` and blind `eval200`):
 
 1. **Evidence Supply Bottleneck**: Pure BM25 misses all ground-truth evidence on **33.5% (67/200)** of blind `eval200` queries; meanwhile, forwarding only Top-5 passages per turn silently truncates **65.1% (41/63)** of ground-truth evidence already retrieved within Top-50.
 2. **Early-Stopping Bottleneck**: Fixed turn budgets waste API spend and inject late-turn noise into context on easy queries while prematurely cutting off complex multi-hop queries; self-auditing with the backbone LLM incurs token cost inversion, whereas zero-shot small models exhibit severe overconfidence.
@@ -33,14 +33,14 @@ Multi-Hop Query (BrowseComp-Plus: 100k local web docs, frozen dev100 / eval200)
       Level 2: Qwen3-4B (LoRA) Single-Step Forward Scorer (<25ms) + Temperature Calibration
                + Subgoal Coverage Guard & Non-Search Rerank-Turn Stall Isolation
       ├── Insufficient ──► Next search turn (balanced / fast budget tiers)
-      └── Sufficient   ──► Backbone LLM (DeepSeek-V3) generates final cited answer
+      └── Sufficient   ──► Backbone LLM (DeepSeek-V4-Flash API) generates final cited answer
 ```
 
 ---
 
 ## Key Experimental Results
 
-All online comparisons hold the retrieval/reranking base and `DeepSeek-V3` backbone strictly constant, compute API cost strictly on uncached nominal pricing (`nominal_api_usd`), and cross-validate answers using an independent third-party judge (`Qwen3-14B`, agreement `>80%`).
+All online comparisons hold the retrieval/reranking base and `DeepSeek-V4-Flash` API backbone strictly constant, compute API cost strictly on uncached nominal pricing (`nominal_api_usd`), and cross-validate answers using an independent third-party judge (`Qwen3-14B`, agreement `>80%`). Local GPU stages (cross-encoder reranking, `Qwen3-4B` LoRA S1 fine-tuning, and independent `Qwen3-14B` judging) run on a single rented cloud H200 GPU (~8–12 GPU-hours total).
 
 | Evaluation Dimension | Baseline | EviHarness | Improvement |
 | :--- | :--- | :--- | :--- |
